@@ -100,7 +100,7 @@ final class DownloadsOrganizer {
     }
 
     func url(for folder: OrganizerFolder) -> URL {
-        downloadsURL.appending(path: folder.rawValue, directoryHint: .isDirectory)
+        downloadsURL.appending(path: folder.relativePath, directoryHint: .isDirectory)
     }
 
     func start() {
@@ -120,7 +120,7 @@ final class DownloadsOrganizer {
             do {
                 try fileManager.createDirectory(at: folderURL, withIntermediateDirectories: true)
             } catch {
-                lastError = "\(folder.rawValue) klasörü oluşturulamadı: \(error.localizedDescription)"
+                lastError = String(localized: "Couldn't create the “\(folder.relativePath)” folder: \(error.localizedDescription)")
                 continue
             }
 
@@ -143,7 +143,7 @@ final class DownloadsOrganizer {
 
     /// İndirilenler kökündeki dosyaları Konteyner'a taşır. Kullanıcının klasörlerine dokunulmaz.
     func collectNewDownloads() {
-        let managedNames = Set(OrganizerFolder.allCases.map(\.rawValue))
+        let managedNames: Set<String> = [OrganizerFolder.container.rawValue, OrganizerFolder.shelvesFolderName]
         let rootItems = contents(of: downloadsURL)
         let rootNames = Set(rootItems.map(\.lastPathComponent))
         var didCollect = false
@@ -183,7 +183,7 @@ final class DownloadsOrganizer {
             folderURL = created
         case .existing(let jobPackage):
             guard fileManager.fileExists(atPath: jobPackage.url.path(percentEncoded: false)) else {
-                lastError = "\(jobPackage.name) paketi bulunamadı."
+                lastError = String(localized: "The “\(jobPackage.name)” package couldn't be found.")
                 sync()
                 return
             }
@@ -203,8 +203,8 @@ final class DownloadsOrganizer {
         let term = term.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !term.isEmpty else { return [] }
 
-        let locations = [(url: downloadsURL, name: "İndirilenler")]
-            + OrganizerFolder.allCases.map { (url: url(for: $0), name: $0.rawValue) }
+        let locations = [(url: downloadsURL, name: String(localized: "Downloads"))]
+            + OrganizerFolder.allCases.map { (url: url(for: $0), name: $0.relativePath) }
 
         return locations.flatMap { location in
             contents(of: location.url)
@@ -272,7 +272,7 @@ final class DownloadsOrganizer {
     /// Paket tamamen boşalırsa klasörü Çöp'e taşınır.
     func distributePackage(_ jobPackage: JobPackage) {
         guard fileManager.fileExists(atPath: jobPackage.url.path(percentEncoded: false)) else {
-            lastError = "\(jobPackage.name) paketi bulunamadı."
+            lastError = String(localized: "The “\(jobPackage.name)” package couldn't be found.")
             sync()
             return
         }
@@ -285,7 +285,7 @@ final class DownloadsOrganizer {
             do {
                 try fileManager.trashItem(at: jobPackage.url, resultingItemURL: nil)
             } catch {
-                lastError = "\(jobPackage.name) Çöp'e taşınamadı: \(error.localizedDescription)"
+                lastError = String(localized: "Couldn't move “\(jobPackage.name)” to the Trash: \(error.localizedDescription)")
             }
         }
         sync()
@@ -337,7 +337,7 @@ final class DownloadsOrganizer {
             UserDefaults.standard.set(number, forKey: Self.lastPackageNumberKey)
             return folderURL
         } catch {
-            lastError = "Paket oluşturulamadı: \(error.localizedDescription)"
+            lastError = String(localized: "Couldn't create the package: \(error.localizedDescription)")
             return nil
         }
     }
@@ -416,7 +416,7 @@ final class DownloadsOrganizer {
             try fileManager.moveItem(at: source, to: destination)
             return true
         } catch {
-            lastError = "\(source.lastPathComponent) taşınamadı: \(error.localizedDescription)"
+            lastError = String(localized: "Couldn't move “\(source.lastPathComponent)”: \(error.localizedDescription)")
             return false
         }
     }

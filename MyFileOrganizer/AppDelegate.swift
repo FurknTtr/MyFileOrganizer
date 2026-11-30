@@ -38,7 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         do {
             try launchAtLogin.enableOnFirstLaunch()
         } catch {
-            organizer.lastError = "Oturum açılışına eklenemedi: \(error.localizedDescription)"
+            organizer.lastError = String(localized: "Couldn't add MyFileOrganizer to Login Items: \(error.localizedDescription)")
         }
 
         // Kullanıcı uygulamayı kendisi açtıysa pencereyi göster; oturum açılışında sessiz kal.
@@ -103,7 +103,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func reportHotKeyConflicts(_ failed: [GlobalHotKeys.Action]) {
         guard !failed.isEmpty, !didReportHotKeyConflict else { return }
         didReportHotKeyConflict = true
-        organizer.lastError = "Bazı kısayollar başka bir uygulama tarafından kullanıldığı için etkinleştirilemedi."
+        organizer.lastError = String(localized: "Some shortcuts couldn't be enabled because another app is already using them.")
     }
 
     private func perform(_ action: GlobalHotKeys.Action) {

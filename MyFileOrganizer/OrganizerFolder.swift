@@ -9,19 +9,32 @@ import Foundation
 import UniformTypeIdentifiers
 
 /// İndirilenler klasörü içinde uygulamanın yönettiği klasörler.
+///
+/// Inbox İndirilenler'in kökünde, kategori klasörleri ise hepsi tek bir "Shelves"
+/// klasörünün içinde durur; böylece uygulama kökte yalnızca iki klasör kaplar.
 enum OrganizerFolder: String, CaseIterable, Identifiable {
-    // Sistemdeki Belgeler, Müzik gibi klasörlerle karışmasın diye "Gelen" ön eki kullanılır.
-    case images = "Gelen Görseller"
-    case documents = "Gelen Belgeler"
-    case videos = "Gelen Videolar"
-    case music = "Gelen Müzik"
-    case applications = "Gelen Uygulamalar"
-    case archives = "Gelen Arşivler"
-    case code = "Gelen Kod"
-    case other = "Diğer"
-    case container = "Konteyner"
+    // Klasör adları arayüz dilinden bağımsız olarak sabittir; dil değişince uygulama
+    // klasörlerini tanımaya devam etsin diye çevrilmezler. "Shelf" ön eki, klasörler
+    // Shelves'in dışına taşınsa bile uygulamaya ait oldukları belli olsun diye kullanılır.
+    case images = "Shelf Images"
+    case documents = "Shelf Docs"
+    case videos = "Shelf Videos"
+    case music = "Shelf Audio"
+    case applications = "Shelf Installers"
+    case archives = "Shelf Archives"
+    case code = "Shelf Code"
+    case other = "Other"
+    case container = "Inbox"
+
+    /// Kategori klasörlerini barındıran klasörün adı.
+    static let shelvesFolderName = "Shelves"
 
     var id: String { rawValue }
+
+    /// İndirilenler'e göre göreli konumu (ör. "Shelves/Images").
+    var relativePath: String {
+        self == .container ? rawValue : "\(Self.shelvesFolderName)/\(rawValue)"
+    }
 
     var systemImage: String {
         switch self {

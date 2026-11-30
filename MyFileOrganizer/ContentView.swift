@@ -8,7 +8,7 @@
 import AppKit
 import SwiftUI
 
-/// Konteyner penceresinin dışarıdan (ör. ⌃⌥U, ⌃⌥I kısayolları) değiştirilebilen durumu.
+/// Inbox penceresinin dışarıdan (ör. ⌃⌥U, ⌃⌥I kısayolları) değiştirilebilen durumu.
 @Observable
 final class ContainerWindowState {
     enum Sheet: Identifiable {
@@ -35,9 +35,9 @@ struct ContentView: View {
         .overlay {
             if organizer.containerItems.isEmpty {
                 ContentUnavailableView(
-                    "Konteyner boş",
+                    "Inbox is empty",
                     systemImage: "tray",
-                    description: Text("Yeni indirilen dosyalar burada görünecek.")
+                    description: Text("New downloads will appear here.")
                 )
             }
         }
@@ -52,49 +52,49 @@ struct ContentView: View {
                 NamedPackageSheet(organizer: organizer)
             }
         }
-        .navigationTitle("Konteyner")
-        .navigationSubtitle("\(organizer.containerItems.count) öğe")
+        .navigationTitle("Inbox")
+        .navigationSubtitle("^[\(organizer.containerItems.count) item](inflect: true)")
         .toolbar {
             ToolbarItem {
-                Button("Topla…", systemImage: "text.magnifyingglass") {
+                Button("Collect…", systemImage: "text.magnifyingglass") {
                     windowState.activeSheet = .collect
                 }
-                .help("Adında belirli bir kelime geçen dosyaları tek bir pakete topla (⌃⌥U)")
+                .help("Collect files whose names contain a keyword into one package (⌃⌥U)")
             }
             ToolbarItem {
-                Button("Finder'da Aç", systemImage: "folder") {
+                Button("Show in Finder", systemImage: "folder") {
                     NSWorkspace.shared.open(organizer.downloadsURL)
                 }
             }
             ToolbarItem {
-                Menu("Ayarlar", systemImage: "gearshape") {
+                Menu("Settings", systemImage: "gearshape") {
                     SettingsToggles(organizer: organizer, launchAtLogin: launchAtLogin)
                     Divider()
-                    Button("Uygulamadan Çık") {
+                    Button("Quit MyFileOrganizer") {
                         NSApp.terminate(nil)
                     }
                 }
             }
         }
         .confirmationDialog(
-            "Konteyner'daki tüm dosyaları dağıtmak istediğine emin misin?",
+            "Distribute all files in the Inbox?",
             isPresented: $isConfirmingDistribute
         ) {
-            Button("Dağıt") {
+            Button("Distribute") {
                 organizer.distributeAll()
             }
-            Button("Vazgeç", role: .cancel) {}
+            Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Her dosya türüne göre ilgili klasöre (Gelen Görseller, Gelen Belgeler…) taşınacak.")
+            Text("Each file will be moved to its matching folder in Shelves (Shelf Images, Shelf Docs…).")
         }
         .alert(
-            "Hata",
+            "Error",
             isPresented: Binding(
                 get: { organizer.lastError != nil },
                 set: { if !$0 { organizer.lastError = nil } }
             )
         ) {
-            Button("Tamam", role: .cancel) {}
+            Button("OK", role: .cancel) {}
         } message: {
             Text(organizer.lastError ?? "")
         }
@@ -105,7 +105,7 @@ struct ContentView: View {
         HStack {
             if let date = organizer.autoDistributeDate {
                 Label {
-                    Text("Otomatik dağıtıma kalan: \(date, style: .timer)")
+                    Text("Auto-distribute in \(date, style: .timer)")
                         .monospacedDigit()
                 } icon: {
                     Image(systemName: "timer")
@@ -115,8 +115,8 @@ struct ContentView: View {
 
             Spacer()
 
-            // Konteyner boşken de paket dağıtılabilsin diye menü sadece hiçbir seçenek yokken kapanır.
-            Menu("Paket…", systemImage: "shippingbox") {
+            // Inbox boşken de paket dağıtılabilsin diye menü sadece hiçbir seçenek yokken kapanır.
+            Menu("Package…", systemImage: "shippingbox") {
                 PackageMenuItems(organizer: organizer) {
                     windowState.activeSheet = .namedPackage
                 }
@@ -124,11 +124,11 @@ struct ContentView: View {
             .fixedSize()
             .disabled(organizer.containerItems.isEmpty && organizer.packages.isEmpty)
 
-            Button("Dağıt", systemImage: "square.grid.2x2") {
+            Button("Distribute", systemImage: "square.grid.2x2") {
                 isConfirmingDistribute = true
             }
             .buttonStyle(.borderedProminent)
-            .help("Kısayol: ⌃⌥L")
+            .help("Shortcut: ⌃⌥L")
             .disabled(organizer.containerItems.isEmpty)
         }
         .padding()
@@ -148,6 +148,7 @@ private struct ContainerRow: View {
                 .lineLimit(1)
                 .truncationMode(.middle)
             Spacer()
+            // Klasör adları çevrilmediği için olduğu gibi gösterilir.
             Label(item.suggestedFolder.rawValue, systemImage: item.suggestedFolder.systemImage)
                 .font(.caption)
                 .foregroundStyle(.secondary)

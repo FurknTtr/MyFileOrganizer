@@ -27,13 +27,13 @@ struct CollectSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Dosya Topla")
+            Text("Collect Files")
                 .font(.headline)
-            Text("Adında yazdığın kelime geçen dosyalar İndirilenler ve Gelen klasörlerinde aranır, bulunanlar o adla yeni bir pakete toplanır.")
+            Text("Files whose names contain this word are searched in Downloads, the Inbox and Shelves. Matches are packed into a new package with that name.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
 
-            TextField("Kelime (ör. staj)", text: $term)
+            TextField("Keyword (e.g. internship)", text: $term)
                 .textFieldStyle(.roundedBorder)
 
             List(results) { result in
@@ -58,14 +58,14 @@ struct CollectSheet: View {
 
             HStack {
                 if !selectedFiles.isEmpty {
-                    Text("\(selectedFiles.count) dosya → “\(trimmedTerm)” paketi")
+                    Text("^[\(selectedFiles.count) file](inflect: true) → “\(trimmedTerm)” package")
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                Button("Vazgeç", role: .cancel) {
+                Button("Cancel", role: .cancel) {
                     dismiss()
                 }
-                Button("Paketle") {
+                Button("Pack") {
                     organizer.packFiles(selectedFiles, named: trimmedTerm)
                     dismiss()
                 }

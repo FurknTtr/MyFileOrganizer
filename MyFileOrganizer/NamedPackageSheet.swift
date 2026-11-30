@@ -20,13 +20,13 @@ struct NamedPackageSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Adlandırarak Paketle")
+            Text("Pack in Order")
                 .font(.headline)
-            Text("Konteyner'daki dosyalar indirilme sırasına göre numaralanır ve bu adla bir pakete taşınır.")
+            Text("Files in the Inbox are numbered in download order and moved into a package with this name.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
 
-            TextField("Ad (ör. İşletim Sistemleri)", text: $name)
+            TextField("Name (e.g. Operating Systems)", text: $name)
                 .textFieldStyle(.roundedBorder)
                 .onSubmit(pack)
 
@@ -37,10 +37,10 @@ struct NamedPackageSheet: View {
 
             HStack {
                 Spacer()
-                Button("Vazgeç", role: .cancel) {
+                Button("Cancel", role: .cancel) {
                     dismiss()
                 }
-                Button("Paketle", action: pack)
+                Button("Pack", action: pack)
                     .buttonStyle(.borderedProminent)
                     .keyboardShortcut(.defaultAction)
                     .disabled(plan == nil)
@@ -62,8 +62,8 @@ struct NamedPackageSheet: View {
             : "“\(plan.name) 1” – “\(plan.name) \(plan.fileCount)”"
 
         if plan.folderName != plan.name {
-            return "“\(plan.name)” adında bir klasör zaten var. Yeni paket “\(plan.folderName)” olarak oluşturulacak: \(range)"
+            return String(localized: "A folder named “\(plan.name)” already exists. The new package will be created as “\(plan.folderName)”: \(range)")
         }
-        return "Yeni “\(plan.name)” paketi oluşturulacak: \(range)"
+        return String(localized: "A new “\(plan.name)” package will be created: \(range)")
     }
 }

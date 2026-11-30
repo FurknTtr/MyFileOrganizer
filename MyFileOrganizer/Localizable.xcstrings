@@ -1,0 +1,646 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ %lld"
+          }
+        }
+      }
+    },
+    "^[%lld file](inflect: true) → “%@” package" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "^[%1$lld file](inflect: true) → “%2$@” package"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld dosya → “%2$@” paketi"
+          }
+        }
+      }
+    },
+    "^[%lld file](inflect: true) in Inbox" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Inbox’ta %lld dosya"
+          }
+        }
+      }
+    },
+    "^[%lld item](inflect: true)" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld öğe"
+          }
+        }
+      }
+    },
+    "A folder named “%@” already exists. The new package will be created as “%@”: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "A folder named “%1$@” already exists. The new package will be created as “%2$@”: %3$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "“%1$@” adlı bir klasör zaten var. Yeni paket “%2$@” olarak oluşturulacak: %3$@"
+          }
+        }
+      }
+    },
+    "A new “%@” package will be created: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "A new “%1$@” package will be created: %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Yeni bir “%1$@” paketi oluşturulacak: %2$@"
+          }
+        }
+      }
+    },
+    "Add to Last Package (%@)" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Son Pakete Ekle (%@)"
+          }
+        }
+      }
+    },
+    "Add to Package" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pakete Ekle"
+          }
+        }
+      }
+    },
+    "Auto-distribute at %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Otomatik dağıtım saati: %@"
+          }
+        }
+      }
+    },
+    "Auto-distribute in %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Otomatik dağıtıma kalan: %@"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vazgeç"
+          }
+        }
+      }
+    },
+    "Collect Files" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dosyaları Topla"
+          }
+        }
+      }
+    },
+    "Collect files whose names contain a keyword into one package (⌃⌥U)" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adında bir anahtar kelime geçen dosyaları tek bir pakette topla (⌃⌥U)"
+          }
+        }
+      }
+    },
+    "Collect New Downloads into Inbox" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Yeni İndirmeleri Inbox’ta Topla"
+          }
+        }
+      }
+    },
+    "Collect…" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Topla…"
+          }
+        }
+      }
+    },
+    "Couldn't add MyFileOrganizer to Login Items: %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MyFileOrganizer, Oturum Açma Öğeleri’ne eklenemedi: %@"
+          }
+        }
+      }
+    },
+    "Couldn't change the Launch at Login setting: %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Oturum Açınca Başlat ayarı değiştirilemedi: %@"
+          }
+        }
+      }
+    },
+    "Couldn't create the “%@” folder: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Couldn't create the “%1$@” folder: %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "“%1$@” klasörü oluşturulamadı: %2$@"
+          }
+        }
+      }
+    },
+    "Couldn't create the package: %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Paket oluşturulamadı: %@"
+          }
+        }
+      }
+    },
+    "Couldn't move “%@” to the Trash: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Couldn't move “%1$@” to the Trash: %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "“%1$@” Çöp Sepeti’ne taşınamadı: %2$@"
+          }
+        }
+      }
+    },
+    "Couldn't move “%@”: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Couldn't move “%1$@”: %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "“%1$@” taşınamadı: %2$@"
+          }
+        }
+      }
+    },
+    "Distribute" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dağıt"
+          }
+        }
+      }
+    },
+    "Distribute ^[%lld file](inflect: true) from “%@”?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Distribute ^[%1$lld file](inflect: true) from “%2$@”?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "“%2$@” içindeki %1$lld dosya dağıtılsın mı?"
+          }
+        }
+      }
+    },
+    "Distribute all files in the Inbox?" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Inbox’taki tüm dosyalar dağıtılsın mı?"
+          }
+        }
+      }
+    },
+    "Distribute Package" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Paketi Dağıt"
+          }
+        }
+      }
+    },
+    "Distribute…" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dağıt…"
+          }
+        }
+      }
+    },
+    "Downloads" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "İndirilenler"
+          }
+        }
+      }
+    },
+    "Each file will be moved to its matching folder in Shelves (Images, Docs…)." : {
+      "comment" : "The text that appears in the alert when the user tries to distribute all files in the Inbox.",
+      "extractionState" : "stale",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Her dosya Shelves’taki kendi türüne uygun klasöre taşınacak (Images, Docs…)."
+          }
+        }
+      }
+    },
+    "Each file will be moved to its matching folder in Shelves (Shelf Images, Shelf Docs…)." : {
+      "comment" : "The text that appears in the alert when the user tries to distribute all files in the Inbox.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Her dosya Shelves’taki kendi türüne uygun klasöre taşınacak (Shelf Images, Shelf Docs…)."
+          }
+        }
+      }
+    },
+    "Each file will be moved to its matching shelf (Shelf Images, Shelf Docs…)." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Her dosya kendi türüne uygun Shelf klasörüne taşınacak (Shelf Images, Shelf Docs…)."
+          }
+        }
+      }
+    },
+    "Error" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hata"
+          }
+        }
+      }
+    },
+    "Files in the Inbox are numbered in download order and moved into a package with this name." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Inbox’taki dosyalar indirilme sırasına göre numaralandırılır ve bu adla bir pakete taşınır."
+          }
+        }
+      }
+    },
+    "Files whose names contain this word are searched in Downloads and the Shelf folders. Matches are packed into a new package with that name." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adında bu kelime geçen dosyalar İndirilenler’de ve Shelf klasörlerinde aranır. Eşleşen dosyalar bu adı taşıyan yeni bir pakete konur."
+          }
+        }
+      }
+    },
+    "Files whose names contain this word are searched in Downloads, the Inbox and Shelves. Matches are packed into a new package with that name." : {
+      "comment" : "Açıklama, kapanan pencereden çıkmak için \"Cancel\" butonunun rolü.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adında bu kelime geçen dosyalar İndirilenler’de, Inbox’ta ve Shelves’ta aranır. Eşleşen dosyalar bu adı taşıyan yeni bir pakete konur."
+          }
+        }
+      }
+    },
+    "Files will be moved into Shelves by type. Subfolders stay in the package; if the package becomes empty, it is moved to the Trash." : {
+      "comment" : "Text displayed in a confirmation dialog when the user is asked to distribute a package.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dosyalar türlerine göre Shelves’a taşınacak. Alt klasörler pakette kalır; paket boşalırsa Çöp Sepeti’ne taşınır."
+          }
+        }
+      }
+    },
+    "Files will be moved to the Shelf folders by type. Subfolders stay in the package; if the package becomes empty, it is moved to the Trash." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dosyalar türlerine göre Shelf klasörlerine taşınacak. Alt klasörler pakette kalır; paket boşalırsa Çöp Sepeti’ne taşınır."
+          }
+        }
+      }
+    },
+    "Inbox" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Inbox"
+          }
+        }
+      }
+    },
+    "Inbox is empty" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Inbox boş"
+          }
+        }
+      }
+    },
+    "Keyword (e.g. internship)" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Anahtar kelime (ör. staj)"
+          }
+        }
+      }
+    },
+    "Launch at Login" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Oturum Açınca Başlat"
+          }
+        }
+      }
+    },
+    "Name (e.g. Operating Systems)" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ad (ör. İşletim Sistemleri)"
+          }
+        }
+      }
+    },
+    "New downloads will appear here." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Yeni indirmeler burada görünecek."
+          }
+        }
+      }
+    },
+    "New Package" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Yeni Paket"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tamam"
+          }
+        }
+      }
+    },
+    "Open Inbox" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Inbox’ı Aç"
+          }
+        }
+      }
+    },
+    "Pack" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Paketle"
+          }
+        }
+      }
+    },
+    "Pack in Order" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sırayla Paketle"
+          }
+        }
+      }
+    },
+    "Pack in Order…" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sırayla Paketle…"
+          }
+        }
+      }
+    },
+    "Package…" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Paket…"
+          }
+        }
+      }
+    },
+    "Quit" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Çık"
+          }
+        }
+      }
+    },
+    "Quit MyFileOrganizer" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MyFileOrganizer’dan Çık"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ayarlar"
+          }
+        }
+      }
+    },
+    "Shortcut: ⌃⌥L" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kısayol: ⌃⌥L"
+          }
+        }
+      }
+    },
+    "Show in Finder" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Finder’da Göster"
+          }
+        }
+      }
+    },
+    "Some shortcuts couldn't be enabled because another app is already using them." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bazı kısayollar etkinleştirilemedi çünkü başka bir uygulama bunları zaten kullanıyor."
+          }
+        }
+      }
+    },
+    "Subfolders in a package are left untouched." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Paketteki alt klasörlere dokunulmaz."
+          }
+        }
+      }
+    },
+    "The “%@” package couldn't be found." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "“%@” paketi bulunamadı."
+          }
+        }
+      }
+    },
+    "There are no files to distribute in “%@”." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "“%@” içinde dağıtılacak dosya yok."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

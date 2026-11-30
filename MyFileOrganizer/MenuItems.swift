@@ -11,6 +11,7 @@ import SwiftUI
 /// Onay ya da bilgi mesajını AppKit uyarısıyla gösterir. Menü çubuğu menüsünün içinden
 /// SwiftUI onay penceresi açılamadığı için hem pencerede hem menüde bu kullanılır.
 /// `confirmTitle` verilirse onay sorar ve kullanıcının onaylayıp onaylamadığını döner.
+/// Metinlerin çağıran tarafta zaten çevrilmiş olması beklenir.
 @discardableResult
 func showAlert(_ message: String, informativeText: String, confirmTitle: String? = nil) -> Bool {
     NSApp.activate()
@@ -19,38 +20,38 @@ func showAlert(_ message: String, informativeText: String, confirmTitle: String?
     alert.informativeText = informativeText
     if let confirmTitle {
         alert.addButton(withTitle: confirmTitle)
-        alert.addButton(withTitle: "Vazgeç")
+        alert.addButton(withTitle: String(localized: "Cancel"))
     } else {
-        alert.addButton(withTitle: "Tamam")
+        alert.addButton(withTitle: String(localized: "OK"))
     }
     return alert.runModal() == .alertFirstButtonReturn && confirmTitle != nil
 }
 
-/// Konteyner penceresi ve menü çubuğu tarafından paylaşılan paket seçenekleri.
+/// Inbox penceresi ve menü çubuğu tarafından paylaşılan paket seçenekleri.
 struct PackageMenuItems: View {
     let organizer: DownloadsOrganizer
-    /// Adlandırarak Paketle panelini açar.
+    /// Pack in Order panelini açar.
     let onPackInOrder: () -> Void
 
     var body: some View {
-        // Pakete ekleme seçenekleri Konteyner'da dosya varken anlamlı.
+        // Pakete ekleme seçenekleri Inbox'ta dosya varken anlamlı.
         Group {
             // Kısayollar menüde seçeneklerin yanında gösterilir; sistem genelinde
             // GlobalHotKeys tarafından da yakalanır.
-            Button("Yeni Paket", systemImage: "plus") {
+            Button("New Package", systemImage: "plus") {
                 organizer.packAll(into: .new)
             }
             .keyboardShortcut("p", modifiers: [.control, .option])
-            Button("Adlandırarak Paketle…", systemImage: "list.number") {
+            Button("Pack in Order…", systemImage: "list.number") {
                 onPackInOrder()
             }
             .keyboardShortcut("i", modifiers: [.control, .option])
             if let latest = organizer.latestPackage {
-                Button("Son Pakete Ekle (\(latest.name))", systemImage: "clock.arrow.circlepath") {
+                Button("Add to Last Package (\(latest.name))", systemImage: "clock.arrow.circlepath") {
                     organizer.packAll(into: .existing(latest))
                 }
                 .keyboardShortcut("o", modifiers: [.control, .option])
-                Menu("Pakete Ekle", systemImage: "folder") {
+                Menu("Add to Package", systemImage: "folder") {
                     ForEach(organizer.packages.reversed()) { jobPackage in
                         Button(jobPackage.name) {
                             organizer.packAll(into: .existing(jobPackage))
@@ -63,7 +64,7 @@ struct PackageMenuItems: View {
 
         if !organizer.packages.isEmpty {
             Divider()
-            Menu("Paketi Dağıt", systemImage: "square.grid.2x2") {
+            Menu("Distribute Package", systemImage: "square.grid.2x2") {
                 ForEach(organizer.packages.reversed()) { jobPackage in
                     Button(jobPackage.name) {
                         confirmDistribute(jobPackage)
@@ -77,16 +78,18 @@ struct PackageMenuItems: View {
         let count = organizer.distributableFileCount(in: jobPackage)
         guard count > 0 else {
             showAlert(
-                "\(jobPackage.name) paketinde dağıtılacak dosya yok.",
-                informativeText: "Paketteki alt klasörlere dokunulmaz."
+                String(localized: "There are no files to distribute in “\(jobPackage.name)”."),
+                informativeText: String(localized: "Subfolders in a package are left untouched.")
             )
             return
         }
 
+        // "file/files" sayıya göre otomatik çekimlensin diye AttributedString kullanılır.
+        let message = AttributedString(localized: "Distribute ^[\(count) file](inflect: true) from “\(jobPackage.name)”?")
         let confirmed = showAlert(
-            "\(jobPackage.name) paketindeki \(count) dosya dağıtılsın mı?",
-            informativeText: "Dosyalar türlerine göre Gelen klasörlerine taşınacak. Alt klasörler pakette kalır; paket tamamen boşalırsa Çöp'e taşınır.",
-            confirmTitle: "Dağıt"
+            String(message.characters),
+            informativeText: String(localized: "Files will be moved into Shelves by type. Subfolders stay in the package; if the package becomes empty, it is moved to the Trash."),
+            confirmTitle: String(localized: "Distribute")
         )
         if confirmed {
             organizer.distributePackage(jobPackage)
@@ -94,22 +97,22 @@ struct PackageMenuItems: View {
     }
 }
 
-/// Konteyner penceresi ve menü çubuğu tarafından paylaşılan ayarlar.
+/// Inbox penceresi ve menü çubuğu tarafından paylaşılan ayarlar.
 struct SettingsToggles: View {
     @Bindable var organizer: DownloadsOrganizer
     let launchAtLogin: LaunchAtLogin
 
     var body: some View {
-        Toggle("Yeni İndirilenleri Konteyner'a Topla", isOn: $organizer.isAutoCollectEnabled)
+        Toggle("Collect New Downloads into Inbox", isOn: $organizer.isAutoCollectEnabled)
         Toggle(
-            "Oturum Açınca Başlat",
+            "Launch at Login",
             isOn: Binding(
                 get: { launchAtLogin.isEnabled },
                 set: { enabled in
                     do {
                         try launchAtLogin.setEnabled(enabled)
                     } catch {
-                        organizer.lastError = "Oturum açılış ayarı değiştirilemedi: \(error.localizedDescription)"
+                        organizer.lastError = String(localized: "Couldn't change the Launch at Login setting: \(error.localizedDescription)")
                     }
                 }
             )
@@ -117,7 +120,7 @@ struct SettingsToggles: View {
     }
 }
 
-/// Konteyner doluyken menü çubuğunda açılan menü.
+/// Inbox doluyken menü çubuğunda açılan menü.
 struct MenuBarContent: View {
     let organizer: DownloadsOrganizer
     let launchAtLogin: LaunchAtLogin
@@ -126,47 +129,47 @@ struct MenuBarContent: View {
     let openNamedPackage: () -> Void
 
     var body: some View {
-        Text("Konteyner'da \(organizer.containerItems.count) dosya")
+        Text("^[\(organizer.containerItems.count) file](inflect: true) in Inbox")
         if let date = organizer.autoDistributeDate {
-            Text("Otomatik dağıtım: \(date.formatted(date: .omitted, time: .shortened))")
+            Text("Auto-distribute at \(date.formatted(date: .omitted, time: .shortened))")
         }
 
         Divider()
 
-        Button("Dağıt…", systemImage: "square.grid.2x2") {
+        Button("Distribute…", systemImage: "square.grid.2x2") {
             confirmAndDistribute(organizer)
         }
         .keyboardShortcut("l", modifiers: [.control, .option])
-        Menu("Paket…", systemImage: "shippingbox") {
+        Menu("Package…", systemImage: "shippingbox") {
             PackageMenuItems(organizer: organizer, onPackInOrder: openNamedPackage)
         }
-        Button("Topla…", systemImage: "text.magnifyingglass") {
+        Button("Collect…", systemImage: "text.magnifyingglass") {
             openCollect()
         }
         .keyboardShortcut("u", modifiers: [.control, .option])
 
         Divider()
 
-        Button("Konteyner'ı Aç", systemImage: "tray.full") {
+        Button("Open Inbox", systemImage: "tray.full") {
             openContainer()
         }
         SettingsToggles(organizer: organizer, launchAtLogin: launchAtLogin)
 
         Divider()
 
-        Button("Çık") {
+        Button("Quit") {
             NSApp.terminate(nil)
         }
     }
 
 }
 
-/// Konteyner'ı dağıtmadan önce onay sorar. Menü çubuğu ve ⌃⌥L kısayolu kullanır.
+/// Inbox'ı dağıtmadan önce onay sorar. Menü çubuğu ve ⌃⌥L kısayolu kullanır.
 func confirmAndDistribute(_ organizer: DownloadsOrganizer) {
     let confirmed = showAlert(
-        "Konteyner'daki tüm dosyaları dağıtmak istediğine emin misin?",
-        informativeText: "Her dosya türüne göre ilgili klasöre (Gelen Görseller, Gelen Belgeler…) taşınacak.",
-        confirmTitle: "Dağıt"
+        String(localized: "Distribute all files in the Inbox?"),
+        informativeText: String(localized: "Each file will be moved to its matching folder in Shelves (Shelf Images, Shelf Docs…)."),
+        confirmTitle: String(localized: "Distribute")
     )
     if confirmed {
         organizer.distributeAll()
